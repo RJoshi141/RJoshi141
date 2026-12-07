@@ -1,69 +1,34 @@
-
 <div align="center">
 
-<br />
+<a href="https://ritikajoshi.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="hero-dark.svg" /><img src="hero-light.svg" alt="Ritika Joshi, Product Engineer in San Francisco. Everyone tells stories. I tell mine with products. I'm the founding product engineer at Joydrop, building the app across web and iOS." width="880" height="330" /></picture></a>
 
-# Ritika Joshi
-
-**Product Engineer** · San Francisco
-
-<br />
-
-*Everyone tells stories. I tell mine with products.*
-
-<br />
-
-<a href="https://rjoshi141.github.io/portfolio-v2/"><img src="https://img.shields.io/badge/Portfolio-141413?style=flat-square&logoColor=ECEBE7" alt="Portfolio" /></a>
-<a href="https://www.linkedin.com/in/ritika-joshi-9395591a7/"><img src="https://img.shields.io/badge/LinkedIn-141413?style=flat-square&logo=linkedin&logoColor=ECEBE7" alt="LinkedIn" /></a>
-<a href="https://medium.com/@ritikajoshi141"><img src="https://img.shields.io/badge/Medium-141413?style=flat-square&logo=medium&logoColor=ECEBE7" alt="Medium" /></a>
-<a href="mailto:ritikajoshi141@gmail.com"><img src="https://img.shields.io/badge/Email-141413?style=flat-square&logo=maildotru&logoColor=ECEBE7" alt="Email" /></a>
-
-<br />
-<br />
+<a href="https://calendly.com/ritikajoshi141/quick-chat"><picture><source media="(prefers-color-scheme: dark)" srcset="book-dark.svg" /><img src="book-light.svg" alt="Book a call" width="158" height="44" /></picture></a>
+<a href="https://ritikajoshi.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="portfolio-dark.svg" /><img src="portfolio-light.svg" alt="Portfolio" width="120" height="44" /></picture></a>
+<a href="https://www.linkedin.com/in/ritika-joshi-9395591a7/"><picture><source media="(prefers-color-scheme: dark)" srcset="linkedin-dark.svg" /><img src="linkedin-light.svg" alt="LinkedIn" width="120" height="44" /></picture></a>
+<a href="https://medium.com/@ritikajoshi141"><picture><source media="(prefers-color-scheme: dark)" srcset="medium-dark.svg" /><img src="medium-light.svg" alt="Medium" width="117" height="44" /></picture></a>
+<a href="mailto:ritikajoshi141@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="email-dark.svg" /><img src="email-light.svg" alt="Email" width="99" height="44" /></picture></a>
+<a href="https://ritikajoshi.vercel.app/Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="resume-dark.svg" /><img src="resume-light.svg" alt="Résumé" width="117" height="44" /></picture></a>
 
 </div>
 
----
+<br />
 
-### Now
+<details>
+<summary><b>More about me</b></summary>
+<br />
 
-Founding product engineer at [**Joydrop**](https://app.joydrop.me/), building the app from 0 to 1 across web and iOS.\
-Before that: Bright Mind Enrichment, Toyota, BECO Ventures, P&G and Kroger.
+I grew up surrounded by stories: comics, movies, songs, even the lessons in a textbook. Then an intro to VFX class showed me how they're made, frame by frame, and I fell for the process as much as the result.
+
+I love making things. Technology is the most powerful way I've found to do it, especially when what I make serves something bigger and makes someone's day a little easier.
+
+It's also why I'm learning French and Spanish, to understand how other cultures shape the way people experience the world.
+
+Somewhere along the way, products became how I bring all of this together. An experience is how a product says what it means, so that's where I put my care.
+
+<sub>Computer Science, University of Cincinnati · co-ops at Kroger, P&amp;G, BECO Ventures and Toyota</sub>
+
+</details>
 
 <br />
 
-### Selected work
-
-| Project | What it is | Built with |
-| :-- | :-- | :-- |
-| [**Utter**](https://github.com/RJoshi141/utter) | Voice capture for your wrist | Swift · watchOS |
-| [**Layer**](https://github.com/RJoshi141/layer) | Ingredient-smart skincare planner | SwiftUI · Vision · Foundation Models |
-| [**Bound**](https://github.com/RJoshi141/bound) | A book club app with spoiler-safe notes | SwiftUI · Supabase |
-| [**Even**](https://github.com/RJoshi141/even) | Directions that know the hills | React · MapLibre · PostGIS |
-| [**CellScope**](https://github.com/RJoshi141/cellscope) | Live battery telemetry over SMBus | Python · Postgres · React |
-| [**iPhone Duo**](https://github.com/RJoshi141/iphone-duo-casestudy) | Making Apple's foldable actually fold | Three.js · GLSL |
-| [**Zoomies**](https://github.com/RJoshi141/Zoomies) | Pixel-art endless runner | Swift · SpriteKit |
-
-<sub>Every project has a full case study on the [portfolio](https://rjoshi141.github.io/portfolio-v2/).</sub>
-
-<br />
-
-### Writing
-
-[I Interviewed at Atlassian. Here's Everything You Need to Know](https://medium.com/@ritikajoshi141/i-interviewed-at-atlassian-heres-everything-you-need-to-know-b126553a03d5) <sub>· Medium, 2025</sub>\
-[AWS Front End Interview Series, Part 1](https://medium.com/@ritikajoshi141/aws-front-end-interview-series-from-application-to-phone-screen-part-1-of-2-8bd24350fc41) <sub>· Medium, 2024</sub>\
-[Marking Milestones: my UC commencement address](https://www.uc.edu/news/articles/2024/04/uc-recognizes-its-largest-graduating-class-in-history-in-three-days-of-commencement.html) <sub>· UC News, 2024</sub>
-
-<br />
-
-### Tools
-
-<sub>Swift · SwiftUI · React · React Native · TypeScript · Next.js · NestJS · Three.js · Python · PostgreSQL · Firebase · Figma</sub>
-
-<br />
-
----
-
-<div align="center">
-<sub>Designed and built by me, one frame at a time.</sub>
-</div>
+<p align="center"><sub>Designed and built by me, one frame at a time.</sub></p>
