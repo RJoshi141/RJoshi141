@@ -13,22 +13,4 @@
 
 <br />
 
-<details>
-<summary><b>More about me</b></summary>
-<br />
-
-I grew up surrounded by stories: comics, movies, songs, even the lessons in a textbook. Then an intro to VFX class showed me how they're made, frame by frame, and I fell for the process as much as the result.
-
-I love making things. Technology is the most powerful way I've found to do it, especially when what I make serves something bigger and makes someone's day a little easier.
-
-It's also why I'm learning French and Spanish, to understand how other cultures shape the way people experience the world.
-
-Somewhere along the way, products became how I bring all of this together. An experience is how a product says what it means, so that's where I put my care.
-
-<sub>Computer Science, University of Cincinnati · co-ops at Kroger, P&amp;G, BECO Ventures and Toyota</sub>
-
-</details>
-
-<br />
-
 <p align="center"><sub>Designed and built by me, one frame at a time.</sub></p>
