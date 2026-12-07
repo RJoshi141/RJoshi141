@@ -1,5 +1,5 @@
 // Draws the GitHub streak card (streak-light.svg + streak-dark.svg) from my public contribution
-// counts, in the same colours and type as the cards above it. Runs once a day from the workflow.
+// counts, in the same colours and type as the rest of the README. Runs once a day from the workflow.
 // If GitHub can't be read, the last cards are kept.
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -8,8 +8,8 @@ const root = new URL("../", import.meta.url);
 const font = (w) => readFileSync(new URL(`fonts/inter-${w}.woff2`, import.meta.url)).toString("base64");
 
 const THEMES = {
-  light: { bg: "#fcfcfa", ink: "#141413", muted: "#7a7975", line: "rgba(20,20,19,0.12)" },
-  dark:  { bg: "#121211", ink: "#f3f2ee", muted: "#8d8c87", line: "rgba(255,255,255,0.12)" },
+  light: { ink: "#141413", muted: "#7a7975", line: "rgba(20,20,19,0.12)" },
+  dark:  { ink: "#f3f2ee", muted: "#8d8c87", line: "rgba(255,255,255,0.12)" },
 };
 
 async function readGraph() {
@@ -50,48 +50,41 @@ const fmtDate = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US"
 
 function card(t, days, s) {
   const c = THEMES[t];
-  const W = 880, P = 44, H = 214;
-  const live = s.current > 0;
-
+  const W = 760, P = 30, H = 150;
   const out = [];
-  out.push(`<g class="up" style="animation-delay:.05s"><text x="${P}" y="58" class="h">On GitHub</text><text x="${P}" y="78" class="m">Last 12 months · updated ${fmtDate(days.at(-1).date)}</text></g>`);
-  out.push(`<g class="up" style="animation-delay:.12s"><text x="${W - P}" y="67" text-anchor="end" class="m" style="fill:${c.ink}">@${USER}</text></g>`);
-
+  out.push(`<line x1="${P}" x2="${W - P}" y1="14.5" y2="14.5" stroke="${c.line}"/>`);
+  out.push(`<g class="up" style="animation-delay:.05s"><text x="${P}" y="52" class="m">On GitHub · last 12 months</text>` +
+    `<text x="${W - P}" y="52" text-anchor="end" class="m">updated ${fmtDate(days.at(-1).date)}</text></g>`);
   const cols = [
-    { n: s.current, label: `${s.current === 1 ? "day" : "days"} current streak`, dot: live },
+    { n: s.current, label: `${s.current === 1 ? "day" : "days"} current streak`, dot: s.current > 0 },
     { n: s.longest, label: "days longest streak" },
     { n: s.total.toLocaleString("en-US"), label: "contributions" },
   ];
   const colW = (W - 2 * P) / 3;
   cols.forEach((col, k) => {
-    const x = P + k * colW;
-    const d = 0.25 + k * 0.1;
-    out.push(`<g class="up" style="animation-delay:${d.toFixed(2)}s">` +
-      `<text x="${x}" y="146" class="n">${col.n}</text>` +
-      `<text x="${x}" y="170" class="m">${col.label}</text>` +
-      (col.dot ? `<circle cx="${x + String(col.n).length * 26 + 16}" cy="128" r="7" fill="#34c759" class="ring"/><circle cx="${x + String(col.n).length * 26 + 16}" cy="128" r="3.5" fill="#34c759"/>` : "") +
+    const x = P + k * colW, dx = x + String(col.n).length * 23 + 14;
+    out.push(`<g class="up" style="animation-delay:${(0.15 + k * 0.1).toFixed(2)}s">` +
+      `<text x="${x}" y="108" class="n">${col.n}</text><text x="${x}" y="132" class="m">${col.label}</text>` +
+      (col.dot ? `<circle cx="${dx}" cy="92" r="7" fill="#34c759" class="ring"/><circle cx="${dx}" cy="92" r="3.5" fill="#34c759"/>` : "") +
       `</g>`);
   });
-
   const css =
     `@font-face{font-family:I;font-weight:500;src:url(data:font/woff2;base64,${font(500)}) format('woff2')}` +
     `@font-face{font-family:I;font-weight:600;src:url(data:font/woff2;base64,${font(600)}) format('woff2')}` +
     `text{font-family:I,Inter,-apple-system,'Helvetica Neue',sans-serif;font-weight:500}` +
-    `.h{font-size:15.5px;font-weight:600;fill:${c.ink}}.m{font-size:14px;fill:${c.muted}}` +
-    `.n{font-size:44px;font-weight:600;letter-spacing:-.03em;fill:${c.ink};font-variant-numeric:tabular-nums}` +
+    `.m{font-size:13px;fill:${c.muted}}` +
+    `.n{font-size:38px;font-weight:600;letter-spacing:-.03em;fill:${c.ink};font-variant-numeric:tabular-nums}` +
     `.up{opacity:0;animation:up .8s cubic-bezier(.22,1,.36,1) forwards}@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}` +
     `.ring{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}@keyframes ping{0%{transform:scale(.6);opacity:.35}80%,100%{transform:scale(1.5);opacity:0}}` +
     `@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;transform:none!important}}`;
-
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.current} day current streak, ${s.longest} day longest streak, ${s.total} contributions in the last year">` +
-    `<style>${css}</style><rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="22" fill="${c.bg}" stroke="${c.line}"/>` +
-    out.join("") + `</svg>\n`;
+    `<style>${css}</style>` + out.join("") + `</svg>\n`;
 }
 
 try {
   const days = await readGraph();
   const s = stats(days);
-  for (const t of Object.keys(THEMES)) writeFileSync(new URL(`streak-${t}.svg`, root), card(t, days, s));
+  for (const t of Object.keys(THEMES)) writeFileSync(new URL(`p-streak-${t}.svg`, root), card(t, days, s));
   console.log(`streak: ${s.current} current, ${s.longest} longest, ${s.total} total`);
 } catch (e) {
   console.warn(`streak: kept the last cards (${e.message})`);
