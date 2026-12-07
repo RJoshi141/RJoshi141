@@ -11,7 +11,7 @@
 
 <br />
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="streak-dark.svg" /><img src="streak-light.svg" alt="GitHub streak and contribution graph" width="880" height="341" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="streak-dark.svg" /><img src="streak-light.svg" alt="GitHub streak" width="880" height="214" /></picture>
 
 </div>
 
