@@ -1,0 +1,27 @@
+name: Streak card
+
+on:
+  schedule:
+    - cron: "15 8 * * *" # once a day
+  workflow_dispatch:
+  push:
+    paths: [".github/streak.mjs", ".github/workflows/streak.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/streak.mjs
+      - name: Commit the new cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add streak-light.svg streak-dark.svg
+          git diff --cached --quiet || (git commit -m "Update streak card" && git push)

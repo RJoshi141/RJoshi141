@@ -9,6 +9,10 @@
 <a href="mailto:ritikajoshi141@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="email-dark.svg" /><img src="email-light.svg" alt="Email" width="99" height="44" /></picture></a>
 <a href="https://ritikajoshi.vercel.app/Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="resume-dark.svg" /><img src="resume-light.svg" alt="Résumé" width="117" height="44" /></picture></a>
 
+<br />
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="streak-dark.svg" /><img src="streak-light.svg" alt="GitHub streak and contribution graph" width="880" height="341" /></picture>
+
 </div>
 
 <br />
