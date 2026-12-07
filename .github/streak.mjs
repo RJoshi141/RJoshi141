@@ -56,16 +56,15 @@ function card(t, days, s) {
   out.push(`<g class="up" style="animation-delay:.05s"><text x="${P}" y="52" class="m">On GitHub · last 12 months</text>` +
     `<text x="${W - P}" y="52" text-anchor="end" class="m">updated ${fmtDate(days.at(-1).date)}</text></g>`);
   const cols = [
-    { n: s.current, label: `${s.current === 1 ? "day" : "days"} current streak`, dot: s.current > 0 },
+    { n: s.current, label: `${s.current === 1 ? "day" : "days"} current streak` },
     { n: s.longest, label: "days longest streak" },
     { n: s.total.toLocaleString("en-US"), label: "contributions" },
   ];
   const colW = (W - 2 * P) / 3;
   cols.forEach((col, k) => {
-    const x = P + k * colW, dx = x + String(col.n).length * 23 + 14;
+    const x = P + k * colW;
     out.push(`<g class="up" style="animation-delay:${(0.15 + k * 0.1).toFixed(2)}s">` +
       `<text x="${x}" y="108" class="n">${col.n}</text><text x="${x}" y="132" class="m">${col.label}</text>` +
-      (col.dot ? `<circle cx="${dx}" cy="92" r="7" fill="#34c759" class="ring"/><circle cx="${dx}" cy="92" r="3.5" fill="#34c759"/>` : "") +
       `</g>`);
   });
   const css =
@@ -75,7 +74,6 @@ function card(t, days, s) {
     `.m{font-size:13px;fill:${c.muted}}` +
     `.n{font-size:38px;font-weight:600;letter-spacing:-.03em;fill:${c.ink};font-variant-numeric:tabular-nums}` +
     `.up{opacity:0;animation:up .8s cubic-bezier(.22,1,.36,1) forwards}@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}` +
-    `.ring{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}@keyframes ping{0%{transform:scale(.6);opacity:.35}80%,100%{transform:scale(1.5);opacity:0}}` +
     `@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;transform:none!important}}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.current} day current streak, ${s.longest} day longest streak, ${s.total} contributions in the last year">` +
     `<style>${css}</style>` + out.join("") + `</svg>\n`;
@@ -84,7 +82,7 @@ function card(t, days, s) {
 try {
   const days = await readGraph();
   const s = stats(days);
-  for (const t of Object.keys(THEMES)) writeFileSync(new URL(`p-streak-${t}.svg`, root), card(t, days, s));
+  for (const t of Object.keys(THEMES)) writeFileSync(new URL(`rj-streak-${t}.svg`, root), card(t, days, s));
   console.log(`streak: ${s.current} current, ${s.longest} longest, ${s.total} total`);
 } catch (e) {
   console.warn(`streak: kept the last cards (${e.message})`);
